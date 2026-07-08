@@ -78,7 +78,7 @@ streamlit run src/dashboard/app.py
 Then hit `http://localhost:8000/recommend/{user_id}` or open the dashboard
 at `http://localhost:8501` to see CTR by variant update live.
 
-## What makes this "production-grade" rather than a notebook demo
+
 
 - **Deterministic, sticky A/B assignment** — a user always sees the same
   variant across a session (hash-based bucketing), which is how real
@@ -94,13 +94,3 @@ at `http://localhost:8501` to see CTR by variant update live.
 - **Tests** — the A/B router's bucketing logic is unit tested for
   determinism and split ratio.
 
-## Next steps to extend this further
-
-- Swap the naive CTR comparison for a proper statistical significance test
-  (e.g. a chi-squared or sequential test) before declaring a winner.
-- Add a real feature store schema (user embeddings, item embeddings,
-  recency-weighted interaction counts).
-- Containerize with the included `Dockerfile` + `docker-compose.yml` and
-  deploy to a free-tier host (Render, Railway, or a single EC2/GCP VM).
-- Add authentication and rate limiting to the API before calling it
-  "production ready" in an interview — be ready to say what's missing too.
